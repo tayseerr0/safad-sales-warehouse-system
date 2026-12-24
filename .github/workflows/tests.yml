@@ -1,0 +1,44 @@
+name: Tests
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    services:
+      mysql:
+        image: mysql:8.0
+        env:
+          MYSQL_ALLOW_EMPTY_PASSWORD: "yes"
+        ports:
+          - 3306:3306
+        options: >-
+          --health-cmd="mysqladmin ping"
+          --health-interval=5s
+          --health-timeout=5s
+          --health-retries=20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "21"
+          cache: maven
+      - name: Load the schema, sample data and restricted user
+        run: |
+          password="$(openssl rand -hex 16)"
+          echo "::add-mask::$password"
+          echo "SAFAD_DB_PASSWORD=$password" >> "$GITHUB_ENV"
+          mysql -h 127.0.0.1 -u root < database/safad_schema.sql
+          mysql -h 127.0.0.1 -u root < database/safad_sample_data.sql
+          mysql -h 127.0.0.1 -u root -e "CREATE USER 'safad_app'@'%' IDENTIFIED BY '$password'; GRANT SELECT, INSERT, UPDATE, DELETE ON safad_db.* TO 'safad_app'@'%';"
+      - name: Test
+        env:
+          SAFAD_TEST_DB: "true"
+        run: mvn -B test

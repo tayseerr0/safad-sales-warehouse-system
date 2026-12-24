@@ -1,5 +1,6 @@
 ### IntelliJ IDEA ###
 out/
+src/out/
 !**/src/main/**/out/
 !**/src/test/**/out/
 
@@ -27,3 +28,13 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Maven ###
+target/
+
+### IntelliJ project files ###
+.idea/
+*.iml
+
+### Local settings ###
+.env
