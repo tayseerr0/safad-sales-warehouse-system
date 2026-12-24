@@ -68,7 +68,7 @@ In IntelliJ, open `pom.xml` as a project and add `SAFAD_DB_PASSWORD` to the run 
 
 ## Team
 
-Built by Tayseer Samara and Ruaa Jaidy, who designed the database together. Tayseer built the purchasing, inventory, transfer, payment and login code and most of the interface. Ruaa built the client, warehouse and sales data access and most of the sales reports. Sales invoice handling was shared.
+Built by Tayseer Samara and a teammate, who designed the database together. Tayseer built the purchasing, inventory, transfer, payment and login code and most of the interface. The teammate built the client, warehouse and sales data access and most of the sales reports. Sales invoice handling was shared.
 
 ## Limitations
 
