@@ -28,3 +28,13 @@ bin/
 
 ### Mac OS ###
 .DS_Store
+
+### Maven ###
+target/
+
+### IntelliJ project files ###
+.idea/
+*.iml
+
+### Local settings ###
+.env

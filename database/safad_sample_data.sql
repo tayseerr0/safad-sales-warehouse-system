@@ -28,14 +28,12 @@ SET FOREIGN_KEY_CHECKS = 1;
 
 -- =========================================================
 -- 1. App Users
--- Demo logins:
--- tayseer / admin123
--- ruaa / admin321
+-- Demo login: demo / safad-demo
+-- For local sample data only. Replace it before storing real data.
 -- =========================================================
 
 INSERT INTO AppUser (user_id, username, password_hash, password_salt, active, created_date) VALUES
-(1, 'tayseer', '3po+laEjnDeXPisTLtoUGOn3X5Fl9HKLIxz8mmeM+FU=', 'ZWgoKrR+s0h5TrZce96GsQ==', TRUE, CURRENT_DATE),
-(2, 'ruaa', 'FykG3XToynOPzl+nU4mOumYSmpUlnSf30tStNSLrk68=', 'SosKJIytpQd5K1DTYv2Kow==', TRUE, CURRENT_DATE);
+(1, 'demo', 'AgeUlF4iKOvjgepqFRcunQs874jus7uO1XH+mdu7zZI=', 'LjGenSUtWeLkmD5eQucaBQ==', TRUE, CURRENT_DATE);
 
 -- =========================================================
 -- 2. Categories
