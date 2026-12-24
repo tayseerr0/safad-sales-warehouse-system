@@ -30,7 +30,7 @@ public class Main extends Application {
             Theme.showAlert(
                     Alert.AlertType.WARNING,
                     "Database Connection",
-                    "Failed to connect to safad_db. Check MySQL server, database name, username, and password."
+                    "Failed to connect to safad_db. Check that MySQL is running and that the SAFAD_DB_ environment variables are set. See README.md."
             );
         }
     }
