@@ -11,9 +11,9 @@ A Java desktop application for a trading business: products, suppliers, purchasi
 - **16-table relational schema** with foreign keys and check constraints.
 - **Transactional workflows:** purchases, sales, payments and warehouse transfers commit or roll back as a unit, so a failed line never leaves stock half-updated.
 - **Stock rules:** sales cannot exceed available stock, and purchases respect warehouse capacity.
-- **27 SQL reports** on purchasing, stock, sales and profit.
+- **27 SQL report queries** on purchasing, stock, sales and profit, 23 of them available in the interface.
 - **Login** with salted PBKDF2 password hashes, and parameterized SQL for user input.
-- **Tested against MySQL:** automated tests cover rollback, stock limits, payments, transfers, login and every report.
+- **Tested against MySQL:** automated tests cover rollback, stock limits, payments, transfers, login and every report query.
 
 ![Purchase invoice ledger and editor](docs/images/purchases.png)
 
